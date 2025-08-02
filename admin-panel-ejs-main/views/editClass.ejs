@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Class</title>
+  </head>
+  <body>
+    <h1>Edit Class</h1>
+    <form action="/class/update/<%= classData.classId %>" method="post">
+      <label for="className">Class Name:</label>
+      <input type="text" name="className" value="<%= classData.className %>" required />
+
+      <label for="description">Description:</label>
+      <input
+        type="text"
+        name="description"
+        value="<%= classData.description %>"
+        required
+      />
+
+      <label for="schedule">Schedule:</label>
+      <input type="time" name="schedule" value="<%= classData.schedule %>" required />
+
+      <label for="duration">Duration:</label>
+      <input type="text" name="duration" value="<%= classData.duration %>" required />
+
+      <label for="level">Level:</label>
+      <input type="text" name="level" value="<%= classData.level %>" required />
+
+
+
+      <button type="submit">Update Class</button>
+    </form>
+  </body>
+</html>
+

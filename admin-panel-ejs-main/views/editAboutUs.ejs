@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit About Us</title>
+  </head>
+  <body>
+    <h1>Edit About Us</h1>
+    <form action="/aboutus/update/<%= aboutusData.aboutusId %>" method="post">
+      <label for="text">Text:</label>
+      <textarea name="text" required><%= aboutusData.text %></textarea>
+
+      <button type="submit">Update About Us</button>
+    </form>
+  </body>
+</html>

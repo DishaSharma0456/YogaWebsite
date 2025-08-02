@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Node.js Admin Panel</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #4caf50;
+        color: white;
+      }
+
+      a {
+        text-decoration: none;
+        margin-left: 10px;
+        padding: 5px;
+        color: #333;
+        background-color: #ddd;
+        border-radius: 5px;
+      }
+
+      a:hover {
+        background-color: #ccc;
+      }
+
+      form {
+        margin-top: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      input {
+        padding: 5px;
+        margin-bottom: 10px;
+      }
+
+      button {
+        padding: 8px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #45a049;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Classes List</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Class Name</th>
+          <th>Description</th>
+          <th>Schedule</th>
+          <th>Duration</th>
+          <th>Level</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% data.forEach(classItem => { %>
+        <tr>
+          <td><%= classItem.classId %></td>
+          <td><%= classItem.className %></td>
+          <td><%= classItem.description %></td>
+          <td><%= classItem.schedule %></td>
+          <td><%= classItem.duration %></td>
+          <td><%= classItem.level %></td>
+          <td>
+            <a href="/class/edit/<%= classItem.classId %>">Edit</a>
+            <a href="/class/delete/<%= classItem.classId %>">Delete</a>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+
+    <h2>Add Class</h2>
+    <form action="/class/add" method="post">
+      <label for="className">Class Name:</label>
+      <input type="text" name="className" required />
+      <label for="description">Description:</label>
+      <input type="text" name="description" required />
+      <label for="schedule">Schedule:</label>
+      <input type="time" name="schedule" required />
+      <label for="duration">Duration:</label>
+      <input type="text" name="duration" required />
+      <label for="level">Level:</label>
+      <input type="text" name="level" required />
+      <button type="submit">Add Class</button>
+    </form>
+  </body>
+</html>
+

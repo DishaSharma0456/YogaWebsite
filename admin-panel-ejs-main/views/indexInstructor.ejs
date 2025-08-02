@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Node.js Admin Panel</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #4caf50;
+        color: white;
+      }
+
+      a {
+        text-decoration: none;
+        margin-left: 10px;
+        padding: 5px;
+        color: #333;
+        background-color: #ddd;
+        border-radius: 5px;
+      }
+
+      a:hover {
+        background-color: #ccc;
+      }
+
+      form {
+        margin-top: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      input {
+        padding: 5px;
+        margin-bottom: 10px;
+      }
+
+      button {
+        padding: 8px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #45a049;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Instructors List</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Date of Joining</th>
+          <th>Specialization</th>
+          <th>Certification</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% data.forEach(instructor => { %>
+        <tr>
+          <td><%= instructor.instructorId %></td>
+          <td><%= instructor.instructorName %></td>
+          <td><%= instructor.dateOfJoining %></td>
+          <td><%= instructor.specialization %></td>
+          <td><%= instructor.certification || 'N/A' %></td>
+          <td>
+            <a href="/instructor/edit/<%= instructor.instructorId %>">Edit</a>
+            <a href="/instructor/delete/<%= instructor.instructorId %>">Delete</a>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+
+    <h2>Add Instructor</h2>
+    <form action="/instructor/add" method="post">
+      <label for="instructorName">Name:</label>
+      <input type="text" name="instructorName" required />
+      <label for="dateOfJoining">Date of Joining:</label>
+      <input type="date" name="dateOfJoining" required />
+      <label for="specialization">Specialization:</label>
+      <input type="text" name="specialization" required />
+      <label for="certification">Certification:</label>
+      <input type="text" name="certification" />
+      <button type="submit">Add Instructor</button>
+    </form>
+  </body>
+</html>

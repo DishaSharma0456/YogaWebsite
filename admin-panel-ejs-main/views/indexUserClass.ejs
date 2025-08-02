@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Node.js Admin Panel</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #4caf50;
+        color: white;
+      }
+
+      a {
+        text-decoration: none;
+        margin-left: 10px;
+        padding: 5px;
+        color: #333;
+        background-color: #ddd;
+        border-radius: 5px;
+      }
+
+      a:hover {
+        background-color: #ccc;
+      }
+
+      form {
+        margin-top: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      input {
+        padding: 5px;
+        margin-bottom: 10px;
+      }
+
+      button {
+        padding: 8px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #45a049;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>User Classes List</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Registration Date</th>
+          <th>User ID</th>
+          <th>Class ID</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% data.forEach(userClass => { %>
+        <tr>
+          <td><%= userClass.userClassId %></td>
+          <td><%= userClass.registrationDate %></td>
+          <td><%= userClass.userId %></td>
+          <td><%= userClass.classId %></td>
+          <td>
+            <a href="/user_class/edit/<%= userClass.userClassId %>">Edit</a>
+            <a href="/user_class/delete/<%= userClass.userClassId %>">Delete</a>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+
+    <h2>Add User Class</h2>
+    <form action="/user_class/add" method="post">
+      <label for="registrationDate">Registration Date:</label>
+      <input type="date" name="registrationDate" required />
+      <label for="userId">User ID:</label>
+      <input type="text" name="userId" required />
+      <label for="classId">Class ID:</label>
+      <input type="text" name="classId" required />
+      <button type="submit">Add User Class</button>
+    </form>
+  </body>
+</html>
